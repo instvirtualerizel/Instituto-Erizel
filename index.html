@@ -86,8 +86,23 @@
 
     .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
     .card { background-color: var(--white); padding: 28px; border-radius: 16px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); border-top: 4px solid var(--accent); }
+    .card-featured { border-top: 5px solid var(--primary); box-shadow: 0 8px 24px rgba(22, 60, 94, 0.12); transform: translateY(-2px); }
     .card-icon { font-size: 2.2rem; color: var(--primary); margin-bottom: 12px; }
-    .card h3 { color: var(--primary); margin-bottom: 8px; }
+    .card-featured .card-icon { font-size: 2.6rem; color: var(--accent); }
+    .card h3 { color: var(--primary); margin-bottom: 10px; }
+    .card-featured h3 { font-size: 1.4rem; }
+    .tag-highlight {
+      display: inline-block;
+      background-color: rgba(240, 101, 34, 0.14);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
 
     .schedule-box {
       background-color: var(--white);
@@ -98,7 +113,39 @@
       margin-top: 35px;
     }
 
-    footer { background-color: var(--primary); color: var(--white); text-align: center; padding: 25px; margin-top: 40px; font-size: 0.9rem; }
+    .social-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px 0 22px;
+    }
+
+    .btn-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+
+    .btn-social:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 7px 16px rgba(0, 0, 0, 0.3);
+      filter: brightness(1.05);
+    }
+
+    .btn-facebook { background: linear-gradient(135deg, #1877F2, #0e56b3); }
+    .btn-instagram { background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF); }
+    .btn-tiktok { background: linear-gradient(135deg, #1a1a1a, #000000); border: 1px solid rgba(255, 255, 255, 0.28); }
+
+    footer { background-color: var(--primary); color: var(--white); text-align: center; padding: 30px 20px; margin-top: 40px; font-size: 0.9rem; }
 
     @media (min-width: 600px) {
       .cta-buttons { flex-direction: row; max-width: 100%; justify-content: center; }
@@ -117,10 +164,10 @@
   <section class="hero">
     <img src="logo.png" alt="Instituto Virtual Erizel" class="hero-logo">
     <h1>Asegura tu Ingreso a Universidad</h1>
-    <p>Asesorías y cursos en línea personalizados con profesores capacitados.</p>
+    <p>Asesorías, tutorías y cursos en línea personalizados con profesores capacitados.</p>
     
     <div class="badge-schedule">
-      <i class="far fa-calendar-alt"></i> Clases en Sábados o Domingos
+      <i class="far fa-calendar-alt"></i> Clases solo en Sábados
     </div>
 
     <div class="cta-buttons">
@@ -134,32 +181,44 @@
   </section>
 
   <section class="section">
-    <h2 class="section-title">Nuestros Cursos</h2>
+    <h2 class="section-title">Nuestros Cursos y Acompañamiento</h2>
     <div class="cards-grid">
       <div class="card">
         <div class="card-icon"><i class="fas fa-university"></i></div>
         <h3>Ingreso a Universidad</h3>
         <p>Capacitación enfocada para exámenes de admisión (UNAM, IPN, UAM, EXANI-II) con resolución de ejercicios reales.</p>
       </div>
-      <div class="card">
+      <div class="card card-featured">
+        <span class="tag-highlight">Acompañamiento personalizado</span>
         <div class="card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-        <h3>Asesorías Particulares</h3>
-        <p>Refuerza temas específicos de Matemáticas, Física, Química o Español a tu propio ritmo con atención personalizada.</p>
+        <h3>Asesorías y Tutorías</h3>
+        <p>Acompañamiento cercano y tutorías para nivel preparatoria y distintas materias. Refuerza Matemáticas, Física, Química, Español y más a tu propio ritmo.</p>
       </div>
     </div>
 
     <div class="schedule-box">
-      <h3 style="color: var(--primary); margin-bottom: 8px;"><i class="far fa-clock"></i> Horarios de Fin de Semana</h3>
-      <p style="margin-bottom: 12px;">Modalidad cómoda e intensiva. Elige tomar tus clases los días <strong>Sábados o Domingos</strong>.</p>
+      <h3 style="color: var(--primary); margin-bottom: 8px;"><i class="far fa-clock"></i> Horarios de Sábado</h3>
+      <p style="margin-bottom: 12px;">Modalidad cómoda e intensiva. Todas nuestras clases son los días <strong>Sábados</strong>.</p>
       <p style="color: var(--accent); font-size: 1.1rem; font-weight: bold;"><i class="fas fa-rocket"></i> ¡Próximo inicio: 9 y 10 de Enero!</p>
     </div>
   </section>
 
   <footer>
+    <p style="font-weight: bold; font-size: 1rem;">Síguenos en redes sociales</p>
+    <div class="social-buttons">
+      <a href="https://www.instagram.com/institutovirtualerizel?avpt=MTdwYjBjNHM4dzNwYg==" target="_blank" rel="noopener noreferrer" class="btn-social btn-instagram">
+        <i class="fab fa-instagram"></i> Instagram
+      </a>
+      <a href="https://www.tiktok.com/@instituto.virtual.erizel?_r=1&_t=ZS-9C7Qk5LaYYq" target="_blank" rel="noopener noreferrer" class="btn-social btn-tiktok">
+        <i class="fab fa-tiktok"></i> TikTok
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61594788656871" target="_blank" rel="noopener noreferrer" class="btn-social btn-facebook">
+        <i class="fab fa-facebook-f"></i> Facebook
+      </a>
+    </div>
     <p>© 2026 Instituto Virtual Erizel</p>
     <p style="margin-top: 5px;"><i class="fab fa-whatsapp"></i> +52 56 4699 6995</p>
   </footer>
 
 </body>
-</html>
 </html>
